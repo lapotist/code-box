@@ -69,14 +69,36 @@
       input.disabled = true;
 
       try {
-        await fetch(endpoint, {
+        const response = await fetch(endpoint, {
           method: 'POST',
           body,
-          mode: 'no-cors',
           credentials: 'omit',
           keepalive: true
         });
+        if (!response.ok) {
+          throw new Error('Request failed');
+        }
+
+        const result = (await response.text()).trim();
+        switch (result) {
+          case 'CORRECT':
+            status.textContent = 'Correct.';
+            break;
+          case 'INCORRECT':
+            status.textContent = 'Incorrect code.';
+            break;
+          case 'RATE_LIMITED':
+            status.textContent = 'Too many attempts. Try again later.';
+            break;
+          case 'OK':
+            status.textContent = 'Submitted.';
+            break;
+          default:
+            throw new Error('Unexpected response');
+        }
+
         input.value = '';
+        status.hidden = false;
       } catch {
         status.textContent = 'Could not submit. Try again.';
         status.hidden = false;
