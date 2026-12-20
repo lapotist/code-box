@@ -56,7 +56,7 @@
   </form>
 
   <script>
-    const endpoint = '';
+    const endpoint = 'https://script.google.com/macros/s/AKfycbxrrfanBlSoim4zJ8X8bVliJ43AKwoIK_W4ZrPyqG0ZVYxknsGlFLuhJe9AvulVyQgJ/exec';
     const form = document.querySelector('#code-form');
     const input = document.querySelector('#code');
     const status = document.querySelector('#status');
@@ -64,12 +64,6 @@
     form.addEventListener('submit', async event => {
       event.preventDefault();
       status.hidden = true;
-
-      if (!endpoint) {
-        status.textContent = 'Email notifications are being set up.';
-        status.hidden = false;
-        return;
-      }
 
       const body = new URLSearchParams({ code: input.value });
       input.disabled = true;
